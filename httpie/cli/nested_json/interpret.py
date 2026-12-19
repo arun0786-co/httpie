@@ -122,7 +122,7 @@ def unwrap_top_level_list_if_needed(data: dict):
 
     """
     if len(data) == 1:
-        key, value = list(data.items())[0]
+        key, value = next(iter(data.items()))
         if isinstance(value, NestedJSONArray):
             assert key == EMPTY_STRING
             return value

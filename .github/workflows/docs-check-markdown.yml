@@ -10,7 +10,7 @@ jobs:
   doc:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@d04e0ade5751d863a3a446549819cebffb0a6973 # v3
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:

@@ -205,9 +205,9 @@ class PrettyStream(EncodedStream):
                     if converter:
                         body = bytearray()
                         # noinspection PyAssignmentToLoopOrWithParameter
-                        for inner_line, lf in chain([(line, lf)], iter_lines):
+                        for inner_line, lf_inner in chain([(line, lf)], iter_lines):
                             body.extend(inner_line)
-                            body.extend(lf)
+                            body.extend(lf_inner)
                         self.mime, body = converter.convert(body)
                         assert isinstance(body, str)
                         yield self.process_body(body)

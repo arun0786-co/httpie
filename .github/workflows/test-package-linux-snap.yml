@@ -12,7 +12,7 @@ jobs:
   snap:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v4
       - name: Build
         uses: snapcore/action-build@v1
         id: snapcraft

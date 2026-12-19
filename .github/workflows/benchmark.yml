@@ -47,6 +47,6 @@ jobs:
             ${{ steps.benchmarks.outputs.body }}
           edit-mode: replace
 
-      - uses: actions-ecosystem/action-remove-labels@v1
+      - uses: actions-ecosystem/action-remove-labels@a54c31d7fa095754bfef525c0c8e5e5674c4b4b1 # v1
         with:
           labels: benchmark

@@ -13,7 +13,7 @@ jobs:
     name: Build and Release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@c1b34028248d0c9f7d90fe29fef2122e2276ff6f  # v3
         with:
           ref: ${{ github.event.inputs.branch }}
 

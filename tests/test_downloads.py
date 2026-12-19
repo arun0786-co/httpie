@@ -38,7 +38,8 @@ class TestDownloadUtils:
         pytest.raises(ContentRangeError, parse, None, 100)
 
         # syntax error
-        pytest.raises(ContentRangeError, parse, 'beers 100-199/*', 100)
+        with pytest.raises(ContentRangeError):
+            parse('beers 100-199/*', 100)
 
         # unexpected range
         pytest.raises(ContentRangeError, parse, 'bytes 100-199/*', 99)

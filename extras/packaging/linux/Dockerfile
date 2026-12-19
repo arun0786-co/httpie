@@ -4,7 +4,7 @@ FROM ubuntu:18.04
 
 RUN apt-get update
 RUN apt-get install -y --no-install-recommends software-properties-common binutils
-RUN apt-get install -y ruby-dev
+RUN apt-get install -y --no-install-recommends ruby-dev
 RUN gem install fpm
 
 # Use deadsnakes for the latest Pythons (e.g 3.9)

@@ -25,7 +25,8 @@ class TestItemParsing:
     def test_invalid_items(self):
         items = ['no-separator']
         for item in items:
-            pytest.raises(argparse.ArgumentTypeError, self.key_value_arg, item)
+            with pytest.raises(argparse.ArgumentTypeError):
+                self.key_value_arg(item)
 
     def test_escape_separator(self):
         items = RequestItems.from_args([

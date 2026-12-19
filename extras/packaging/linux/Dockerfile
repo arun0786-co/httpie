@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y python3.9 python3.9-dev python3.9-venv
 # Install rpm as well, since we are going to build fedora dists too
 RUN apt-get install -y rpm
 
-ADD . /app
+COPY . /app
 WORKDIR /app/extras/packaging/linux
 
 ENV VIRTUAL_ENV=/opt/venv

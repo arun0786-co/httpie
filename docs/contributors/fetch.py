@@ -8,7 +8,7 @@ import os
 import re
 import sys
 from copy import deepcopy
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from subprocess import check_output
 from time import sleep
@@ -203,7 +203,7 @@ def fetch(url: str, params: Optional[Dict[str, str]] = None) -> UserInfo:
             except requests.exceptions.HTTPError as exc:
                 if exc.response.status_code == 403:
                     # 403 Client Error: rate limit exceeded for url: ...
-                    now = int(datetime.utcnow().timestamp())
+                    now = int(datetime.now(timezone.utc).timestamp())
                     xrate_limit_reset = int(exc.response.headers['X-RateLimit-Reset'])
                     wait = xrate_limit_reset - now
                     if wait > 20:

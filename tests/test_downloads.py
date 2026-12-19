@@ -47,7 +47,8 @@ class TestDownloadUtils:
         pytest.raises(ContentRangeError, parse, 'bytes 100-199/199', 100)
 
         # invalid byte-range-resp-spec
-        pytest.raises(ContentRangeError, parse, 'bytes 100-99/199', 100)
+        with pytest.raises(ContentRangeError):
+            parse('bytes 100-99/199', 100)
 
     @pytest.mark.parametrize('header, expected_filename', [
         ('attachment; filename=hello-WORLD_123.txt', 'hello-WORLD_123.txt'),

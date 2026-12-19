@@ -232,7 +232,8 @@ class PluginInstaller:
             elif action == 'uninstall':
                 status = self.uninstall(args.targets)
             elif action == 'list':
-                status = self.list()
+                self.list()
+                status = ExitStatus.SUCCESS
 
         return status or ExitStatus.SUCCESS
 

@@ -26,7 +26,7 @@ jobs:
     concurrency: ${{ github.event.inputs.branch }}
 
     steps:
-      - uses: actions/checkout@214b86e5ca036ead1668c79afb81e550e6c54d40 # v3
+      - uses: actions/checkout@v3
         with:
           ref: ${{ github.event.inputs.branch }}
 

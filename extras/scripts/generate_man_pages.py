@@ -91,8 +91,10 @@ class ManPageBuilder:
     def section(self, section_name: str) -> Iterator[None]:
         self.write(f'.SH {section_name}')
         self.in_section = True
-        yield
-        self.in_section = False
+        try:
+            yield
+        finally:
+            self.in_section = False
 
     def underline(self, text: str) -> str:
         return r'\fI\,{}\/\fR'.format(text)

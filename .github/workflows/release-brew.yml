@@ -14,7 +14,7 @@ jobs:
     runs-on: macos-latest
 
     steps:
-      - uses: actions/checkout@9d4d820e1d00b99927bd36e67d41fff1cfc8bd07 # v3
+      - uses: actions/checkout@v3
         with:
           ref: ${{ github.event.inputs.branch }}
 

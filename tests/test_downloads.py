@@ -35,7 +35,8 @@ class TestDownloadUtils:
         assert parse('bytes 100-100/*', 100) == 101
 
         # missing
-        pytest.raises(ContentRangeError, parse, None, 100)
+        with pytest.raises(ContentRangeError):
+            parse(None, 100)
 
         # syntax error
         with pytest.raises(ContentRangeError):

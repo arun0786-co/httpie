@@ -43,10 +43,12 @@ class TestDownloadUtils:
             parse('beers 100-199/*', 100)
 
         # unexpected range
-        pytest.raises(ContentRangeError, parse, 'bytes 100-199/*', 99)
+        with pytest.raises(ContentRangeError):
+            parse('bytes 100-199/*', 99)
 
         # invalid instance-length
-        pytest.raises(ContentRangeError, parse, 'bytes 100-199/199', 100)
+        with pytest.raises(ContentRangeError):
+            parse('bytes 100-199/199', 100)
 
         # invalid byte-range-resp-spec
         with pytest.raises(ContentRangeError):
